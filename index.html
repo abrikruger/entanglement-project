@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entanglement Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@300;400&family=Lexend:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT: one dark night-sky column; outlined panels, wide uppercase headings, violet and cyan glow like light through the barrier. */
+:root{
+  color-scheme:dark;
+  --night:#0b0a22;      /* page ground, top */
+  --deep:#1b1042;       /* page ground, bottom */
+  --ink:#ece9ff;        /* body text */
+  --soft:#aaa4d2;       /* secondary text */
+  --violet:#b27cff;     /* main accent */
+  --cyan:#62d4f4;       /* second accent, from the blue in the glow */
+  --line:#3b3277;       /* outlines */
+  --panel:#14103a;      /* inside outlined boxes */
+  --paper:#ffffff;      /* behind the plotted figures */
+  --display:'Lexend Zetta','Lexend',system-ui,sans-serif;
+  --body:'Lexend',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--ink);font:300 16px/1.65 var(--body);overflow-x:clip;
+  background:linear-gradient(180deg,var(--night) 0%,#130d33 45%,var(--deep) 100%) var(--night)}
+.band{position:relative;padding-block:clamp(40px,6vw,80px)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.rule{border:0;border-top:1px solid var(--line);max-width:1160px;margin:0 auto;width:calc(100% - 2*max(5vw,16px))}
+
+h1,h2,h3.cap{font-family:var(--display);font-weight:300;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(26px,4.4vw,46px);line-height:1.2;letter-spacing:.02em;margin:0 0 18px}
+h2{font-size:clamp(19px,2.6vw,27px);line-height:1.25;letter-spacing:.03em;margin:0 0 26px}
+h3{font-weight:500;font-size:17px;margin:0 0 6px}
+h3.cap{font-size:13px;letter-spacing:.08em;color:var(--violet);margin:0 0 10px}
+p{margin:0 0 12px}
+em{color:var(--cyan);font-style:normal}
+code{font-family:var(--mono);font-size:.88em;color:var(--cyan)}
+a{color:var(--cyan)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* glow behind the hero */
+.top{overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,80px))}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.top::before{width:520px;height:520px;right:-140px;top:-160px;background:radial-gradient(circle,#7b2cff 0%,transparent 65%);opacity:.55}
+.top::after{width:360px;height:360px;right:18%;top:260px;background:radial-gradient(circle,#1fa2d8 0%,transparent 65%);opacity:.35}
+.mark{font:400 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.mark i{width:28px;height:28px;border:1px solid var(--violet);border-radius:50%;display:inline-block;box-shadow:0 0 14px #7b2cff88}
+.lede{max-width:58ch;font-size:17px;color:var(--soft);margin-bottom:36px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.sheet{background:var(--paper);border-radius:14px;padding:10px;box-shadow:0 0 0 1px var(--line),0 20px 60px -20px #7b2cff88}
+.sheet img{width:100%;display:block;border-radius:6px}
+.results{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.results h3{padding:16px 20px 0}
+.res{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 20px;border-top:1px solid var(--line);align-items:baseline}
+.res:first-of-type{border-top:0}
+.res b{font:400 18px/1.2 var(--display);color:var(--violet);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.res span{font-size:14px;color:var(--soft);line-height:1.5}
+
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:22px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.box .tag{font:400 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.box .tag::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--soft)}
+.box.done .tag{color:var(--violet)}.box.done .tag::before{background:var(--violet);border-color:var(--violet)}
+.box.next .tag{color:var(--cyan)}.box.next .tag::before{border-color:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.box ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--soft)}
+.box li{margin:4px 0}
+
+.eq{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;font:13.5px/1.9 var(--mono);overflow-x:auto;white-space:pre;color:var(--ink)}
+
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{margin:0}
+figure .pic{background:var(--paper);border-radius:12px;padding:8px;box-shadow:0 0 0 1px var(--line)}
+figure img{width:100%;display:block}
+figcaption{font-size:14px;color:var(--soft);padding:10px 2px 0}
+
+.files{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.files a{border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;padding:8px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center;transition:border-color .2s,box-shadow .2s}
+.files a:hover{border-color:var(--violet);box-shadow:0 0 16px -4px #7b2cff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+pre{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:12.5px/1.55 var(--mono);max-height:520px;color:var(--ink);margin:0}
+
+.src ul{list-style:none;padding:0;margin:0 0 26px}
+.src li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+.src li em{color:var(--ink)}
+.src li a{white-space:nowrap}
+.star{color:var(--cyan)}
+.log li{color:var(--soft)}.log strong{color:var(--ink);font-weight:500}
+
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.boxes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.top::before{width:340px;height:340px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<section class="band top"><div class="wrap">
+<div class="mark"><i></i>Research notebook · Quantum</div>
+<h1>Entanglement<br>Project</h1>
+<p class="lede">A particle that isn't on either side, only <em>could be</em>, until something nudges it. Built in Python with NumPy as a double well: two valleys and a hill.</p>
+<div class="hero">
+  <div class="sheet"><img src="figures/tunnelling.gif" alt="Animation of the probability cloud moving from the left well to the right well through the barrier"></div>
+  <div class="results">
+    <h3 class="cap">Stage 1 results</h3>
+    <div class="res"><b>50 / 50</b><span>Split of the two lowest states between the sides, with no nudge</span></div>
+    <div class="res"><b>99.8%</b><span>Reaches the right after half a period, though its energy (1.97) is below the hill (5.06)</span></div>
+    <div class="res"><b>97 / 3</b><span>Split after a nudge equal to the tunnel splitting ΔE = 0.0418. It has picked a side.</span></div>
+    <div class="res"><b>3.5%</b><span>Most that crosses when tilted against it by 2 × ΔE</span></div>
+  </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Stages</h2>
+<div class="boxes">
+  <div class="box done"><div class="tag">Stage 1</div><h3>Double well and tunnelling</h3>
+    <ul><li>Grid turned into the matrix H; its eigenvectors are the blobs</li><li>Tunnelling over time, the nudge sweep, nudged tunnelling</li></ul></div>
+  <div class="box done"><div class="tag">Stage 2</div><h3>Two entangled particles</h3>
+    <ul><li>Tensor product of two wells (LL, LR, RL, RR); entangled state that won't factor</li><li>Measure A, check B; Bell test beats the classical limit</li><li>Coupling makes entanglement; nudging A alone decides B</li></ul></div>
+  <div class="box next"><div class="tag">Follow-up</div><h3>Neural network as the wavefunction</h3>
+    <ul><li>Network learns ψ(x) by lowering E[ψ]; matches E₀ = 1.9705 to 8 × 10⁻⁶</li><li>Before-and-after patching: 2 to 5 of 16 neurons carry the nudge, over 10 training runs</li><li><a href="https://abrikruger.github.io/neural-wavefunction/">Open the Neural Wavefunction page</a></li></ul></div>
+</div>
+</div></section>
+
+<hr class="rule">
+
+<section class="band"><div class="wrap">
+<h2>The equations</h2>
+<p style="color:var(--soft);margin-top:-14px;margin-bottom:18px">Units with ħ = 1 and m = 1.</p>
+<div class="eq">Time-free Schrödinger:   -(ħ²/2m) · d²ψ/dx²  +  V(x) · ψ(x)  =  E · ψ(x)
+Potential with nudge:    V(x) = a·(x² − b²)² + ε·x,    a = 1,  b = 1.5
+On the grid:             d²ψ/dx² ≈ (ψ[i+1] − 2ψ[i] + ψ[i−1]) / dx²    →    H ψ = E ψ
+Time evolution:          ψ(x,t) = Σₙ cₙ · e^(−i·Eₙ·t/ħ) · φₙ(x),    cₙ = ⟨φₙ | ψ(x,0)⟩
+Two particles:           Ψ(x_A, x_B) = Σᵢⱼ Cᵢⱼ · φᵢ(x_A) · φⱼ(x_B)
+Factors when:            C = u ⊗ v   ⇔   rank C = 1   ⇔   C_LL·C_RR − C_LR·C_RL = 0
+Entanglement (bits):     S = − Σₖ sₖ² · log₂ sₖ²,    sₖ = singular values of C
+Pair with a push:        H = H_A ⊗ I  +  I ⊗ H_B  +  g · x_A ⊗ x_B,    J = g·b²
+Bell test (CHSH):        S_CHSH = | E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′) |  ≤ 2 if decided in advance
+Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψᵢ² · dx )</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Stage 1 figures</h2>
+<div class="figs">
+  <figure><div class="pic"><img src="figures/fig1_states.png" alt="Double-well potential with the four lowest states"></div><figcaption>The allowed states (steps) and their shapes (blobs). The lowest two sit below the hill but spread over both wells.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig2_tunnelling.png" alt="Probability of left and right sloshing over time"></div><figcaption>Started on the left, the odds slosh to the right and back.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig3_nudge.png" alt="Probability on the right versus nudge size"></div><figcaption>How big a nudge it takes to decide a side.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig4_nudged_tunnelling.png" alt="Tunnelling with three nudge sizes"></div><figcaption>Tilting the wells against crossing blocks the tunnelling.</figcaption></figure>
+</div>
+</div></section>
+
+<hr class="rule">
+
+<section class="band"><div class="wrap">
+<h2>Stage 2: two entangled particles</h2>
+<p class="lede" style="margin-bottom:28px">Each particle gets its own Stage 1 double well. Together they have four options: LL, LR, RL and RR. The question is whether the pair can hold a state where neither particle has a side of its own, but the two are always opposite.</p>
+<div class="hero">
+  <figure><div class="pic"><img src="figures/fig5_joint_density.png" alt="Two heat maps of where the pair can be found: four blobs when both are undecided, two diagonal blobs when entangled"></div><figcaption>Left: two separate undecided particles, any of the four corners. Right: the entangled pair, only the two opposite corners.</figcaption></figure>
+  <div class="results">
+    <h3 class="cap">Stage 2 results</h3>
+    <div class="res"><b>1.00 bit</b><span>Entanglement of (LR + RL)/√2. Its table has determinant −0.5, so it can't be written as A's state times B's</span></div>
+    <div class="res"><b>99.7%</b><span>Runs out of 10,000 where B was opposite A. A on its own was still a coin flip (4,986 left)</span></div>
+    <div class="res"><b>2.81</b><span>Bell test score. Anything with sides fixed in advance stays at 2 or below; the quantum limit is 2.83</span></div>
+    <div class="res"><b>0.79 bit</b><span>Entanglement of the pair's lowest state once they push apart with J = 2 × ΔE</span></div>
+    <div class="res"><b>17%</b><span>Chance A is on the right after nudging A alone by 0.1 × ΔE, with B on the right 82%. The same nudge on one particle in Stage 1 still left 37%</span></div>
+  </div>
+</div>
+
+<div class="figs" style="margin-top:28px">
+  <figure><div class="pic"><img src="figures/fig6_measurements.png" alt="Bar chart of measurement outcomes for the undecided and entangled pairs"></div><figcaption>Measure A, then check B. The undecided pair fills all four outcomes; the entangled pair only the two opposite ones.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig7_coupling.png" alt="Entanglement and chance of opposite sides rising with coupling strength"></div><figcaption>The pair's lowest state. With no push it factors; a push about the size of ΔE makes it entangled.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig8_growth.png" alt="Entanglement over time rising to nearly one bit then falling as the pair swaps sides"></div><figcaption>Started as A left, B right. The push keeps them opposite, so they can only tunnel together. Halfway through the swap the pair is almost fully entangled.</figcaption></figure>
+  <figure><div class="pic"><img src="figures/fig9_one_sided_nudge.png" alt="Probabilities of A and B on the right, and entanglement, against a nudge on A only"></div><figcaption>Nudge A only. B goes to the other side, and the entanglement disappears once both have a side.</figcaption></figure>
+</div>
+<p style="color:var(--soft);max-width:70ch;margin-top:22px">The coupled pair is more sensitive to a nudge than a single particle. When the two can only swap together, their joint tunnelling is much slower, so a smaller tilt is enough to stop it and pick a side for both.</p>
+</div></section>
+
+<hr class="rule">
+
+<section class="band"><div class="wrap">
+<h2>Code and output</h2>
+<p style="color:var(--soft);max-width:70ch">Open any file to view it. To run the code on your computer, copy a script and run it with <code>python double_well.py</code> or <code>python entangled.py</code>. Both need NumPy and Matplotlib, and each runs on its own.</p>
+<div class="files">
+  <a href="double_well.py">double_well.py</a><a href="output_stage1.txt">output_stage1.txt</a><a href="entangled.py">entangled.py</a><a href="output_stage2.txt">output_stage2.txt</a><a href="PROJECT_PLAN.md">PROJECT_PLAN.md</a><a href="figures/tunnelling.gif">tunnelling.gif</a>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 2</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out2">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">entangled.py</h3><pre id="code2">Loading…</pre></div>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 1</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">double_well.py</h3><pre id="code">Loading…</pre></div>
+</div>
+</div></section>
+
+<hr class="rule">
+
+<section class="band src"><div class="wrap">
+<h2>Sources for the math</h2>
+<p style="color:var(--soft);margin-bottom:24px">Read the ones marked <span class="star">★</span> first. Each arXiv link goes to the free full text.</p>
+<div class="cols">
+<div>
+<h3 class="cap">Stage 3: neural networks as wavefunctions</h3><ul>
+<li><span class="star">★</span> Carleo &amp; Troyer (2017), <em>Solving the quantum many-body problem with artificial neural networks</em>, Science. <a href="https://arxiv.org/abs/1606.02318">arXiv:1606.02318</a></li>
+<li><span class="star">★</span> Torlai et al. (2018), <em>Neural-network quantum state tomography</em>, Nature Physics. <a href="https://arxiv.org/abs/1703.05334">arXiv:1703.05334</a></li></ul>
+<h3 class="cap">Stage 3: interpretability</h3><ul>
+<li><span class="star">★</span> Elhage et al. (2022), <em>Toy Models of Superposition</em>. <a href="https://arxiv.org/abs/2209.10652">arXiv:2209.10652</a></li>
+<li>Bricken et al. (2023), <em>Towards Monosemanticity</em>. <a href="https://transformer-circuits.pub/2023/monosemantic-features">transformer-circuits.pub</a></li>
+<li>Meng et al. (2022), <em>Locating and Editing Factual Associations in GPT</em>. <a href="https://arxiv.org/abs/2202.05262">arXiv:2202.05262</a></li></ul>
+<h3 class="cap">Quantum machine learning</h3><ul>
+<li><span class="star">★</span> Schuld et al. (2019), <em>Evaluating analytic gradients on quantum hardware</em> (parameter-shift rule). <a href="https://arxiv.org/abs/1811.11184">arXiv:1811.11184</a></li>
+<li>Mitarai et al. (2018), <em>Quantum circuit learning</em>. <a href="https://arxiv.org/abs/1803.00745">arXiv:1803.00745</a></li>
+<li>McClean et al. (2018), <em>Barren plateaus in quantum neural network training landscapes</em>. <a href="https://arxiv.org/abs/1803.11173">arXiv:1803.11173</a></li>
+<li>Kingma &amp; Welling (2013), <em>Auto-Encoding Variational Bayes</em>. <a href="https://arxiv.org/abs/1312.6114">arXiv:1312.6114</a></li>
+<li>Grover (1996), <em>A fast quantum mechanical algorithm for database search</em>. <a href="https://arxiv.org/abs/quant-ph/9605043">arXiv:quant-ph/9605043</a></li>
+<li>Ringbauer et al. (2022), <em>A universal qudit quantum processor with trapped ions</em>. <a href="https://arxiv.org/abs/2109.06903">arXiv:2109.06903</a></li></ul>
+</div>
+<div>
+<h3 class="cap">Stage 2: entanglement and Bell tests</h3><ul>
+<li><span class="star">★</span> Bell (1964), <em>On the Einstein Podolsky Rosen paradox</em>. <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195">DOI</a></li>
+<li>Aspect, Dalibard &amp; Roger (1982), Physical Review Letters 49, 1804. <a href="https://doi.org/10.1103/PhysRevLett.49.1804">DOI</a></li>
+<li>Hensen et al. (2015), <em>Loophole-free Bell inequality violation</em>. <a href="https://arxiv.org/abs/1508.05949">arXiv:1508.05949</a></li>
+<li>Yin et al. (2017), Micius satellite entanglement over 1,200 km. <a href="https://arxiv.org/abs/1707.01339">arXiv:1707.01339</a></li></ul>
+<h3 class="cap">Time, and crossing without crossing</h3><ul>
+<li><span class="star">★</span> Page &amp; Wootters (1983), <em>Evolution without evolution</em>. <a href="https://doi.org/10.1103/PhysRevD.27.2885">DOI</a></li>
+<li>Aharonov &amp; Vaidman (2001), <em>The two-state vector formalism: an updated review</em>. <a href="https://arxiv.org/abs/quant-ph/0105101">arXiv:quant-ph/0105101</a></li>
+<li>Feynman (1948), <em>Space-time approach to non-relativistic quantum mechanics</em>. <a href="https://doi.org/10.1103/RevModPhys.20.367">DOI</a></li>
+<li>DeWitt (1967), <em>Quantum theory of gravity. I</em> (Wheeler–DeWitt). <a href="https://doi.org/10.1103/PhysRev.160.1113">DOI</a></li>
+<li>Maldacena &amp; Susskind (2013), <em>Cool horizons for entangled black holes</em> (ER = EPR). <a href="https://arxiv.org/abs/1306.0533">arXiv:1306.0533</a></li>
+<li>Rovelli (1996), <em>Relational quantum mechanics</em>. <a href="https://arxiv.org/abs/quant-ph/9609002">arXiv:quant-ph/9609002</a></li></ul>
+<h3 class="cap">Background</h3><ul>
+<li>Fein et al. (2019), <em>Quantum superposition of molecules beyond 25 kDa</em>. <a href="https://doi.org/10.1038/s41567-019-0663-9">DOI</a></li>
+<li>Hopfield (1982), <em>Neural networks and physical systems with emergent collective computational abilities</em>. <a href="https://doi.org/10.1073/pnas.79.8.2554">DOI</a></li>
+<li>Hameroff &amp; Penrose (2014), <em>Consciousness in the universe</em>. <a href="https://doi.org/10.1016/j.plrev.2013.08.002">DOI</a></li>
+<li>Born (1926), the probability rule. <a href="https://doi.org/10.1007/BF01397477">DOI</a></li>
+<li>Griffiths &amp; Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., chapters 2 and 3.</li></ul>
+</div>
+</div>
+</div></section>
+
+<script>
+{
+  const load = (file, id) => fetch(file).then(r => r.ok ? r.text() : Promise.reject()).then(t => { document.getElementById(id).textContent = t; }).catch(() => { document.getElementById(id).textContent = 'Could not load ' + file + '. Open it with the button above.'; });
+  load('output_stage1.txt', 'out');
+  load('double_well.py', 'code');
+  load('output_stage2.txt', 'out2');
+  load('entangled.py', 'code2');
+}
+</script>
+
+</html>

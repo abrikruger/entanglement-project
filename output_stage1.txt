@@ -1,0 +1,48 @@
+============================================================
+PART 1: Symmetric double well, no nudge
+============================================================
+Barrier height V(0)            = 5.0623
+Energy step E_0               = 1.970508   (BELOW the barrier)   P(right) = 0.500
+Energy step E_1               = 2.012329   (BELOW the barrier)   P(right) = 0.500
+Energy step E_2               = 4.907892   (BELOW the barrier)   P(right) = 0.500
+Energy step E_3               = 5.773269   (above the barrier)   P(right) = 0.500
+
+Tunnel splitting  dE = E_1 - E_0 = 0.041821
+Tunnelling period T = 2*pi/dE    = 150.240 time units
+-> E_0 and E_1 are both below the barrier, yet each state is spread
+   50/50 over BOTH wells. It isn't on one side; it could be on either.
+
+============================================================
+PART 2: Start on the left, no nudge, watch it tunnel
+============================================================
+P(right) at t = 0              = 0.0019
+P(right) at t = T/2 = 75.31     = 0.9981
+P(right) at t = T   = 149.86     = 0.0019
+-> The odds slosh left -> right -> left, though the energy never
+   gets over the hill. That's crossing without 'crossing'.
+
+============================================================
+PART 3: Nudge it - tilt the wells by epsilon * x
+============================================================
+(negative epsilon lowers the RIGHT well, positive lowers the LEFT)
+epsilon = -0.209105  ( -5.0 x dE)   ground state P(right) = 0.9973
+epsilon = -0.041821  ( -1.0 x dE)   ground state P(right) = 0.9674
+epsilon = -0.004182  ( -0.1 x dE)   ground state P(right) = 0.6301
+epsilon = +0.000000  ( +0.0 x dE)   ground state P(right) = 0.5000
+epsilon = +0.004182  ( +0.1 x dE)   ground state P(right) = 0.3699
+epsilon = +0.041821  ( +1.0 x dE)   ground state P(right) = 0.0326
+epsilon = +0.209105  ( +5.0 x dE)   ground state P(right) = 0.0027
+-> With no nudge it's 50/50. A nudge about the size of dE is enough
+   to make it 'choose' a side. A tiny push decides a balanced system.
+
+============================================================
+PART 4: Start on the left WITH a nudge - does it still cross?
+============================================================
+nudge = 0.0 x dE   max P(right) reached = 0.9981
+nudge = 0.5 x dE   max P(right) reached = 0.3537
+nudge = 2.0 x dE   max P(right) reached = 0.0348
+-> The bigger the tilt (against crossing), the less of the cloud
+   makes it over. The wells fall 'out of tune' with each other.
+
+Saved: fig1_states.png, fig2_tunnelling.png, tunnelling.gif,
+       fig3_nudge.png, fig4_nudged_tunnelling.png

@@ -1,0 +1,66 @@
+﻿================================================================
+PART 1: Two particles, four joint options (LL, LR, RL, RR)
+================================================================
+A left, B undecided   :  C_LL=+0.707  C_LR=+0.707  C_RL=+0.000  C_RR=+0.000   det=+0.000   S=0.000 bits
+both undecided        :  C_LL=+0.500  C_LR=+0.500  C_RL=+0.500  C_RR=+0.500   det=+0.000   S=0.000 bits
+entangled (LR+RL)/sqrt2:  C_LL=+0.000  C_LR=+0.707  C_RL=+0.707  C_RR=+0.000   det=-0.500   S=1.000 bits
+-> det = 0 means the table is (A's column) x (B's row): it factors.
+   The entangled state has det = -0.5. No choice of separate states
+   for A and B can make it, and its entropy is a full 1 bit.
+
+================================================================
+PART 2: Measure A, then check B (10,000 runs each)
+================================================================
+both undecided   A=L,B=L  2447   A=L,B=R  2570   A=R,B=L  2452   A=R,B=R  2531   opposite: 50.2%
+entangled        A=L,B=L    17   A=L,B=R  4969   A=R,B=L  4997   A=R,B=R    17   opposite: 99.7%
+-> Undecided pair: knowing A tells you nothing about B (about 50/50).
+   Entangled pair: A on its own is still a coin flip, but B lands on
+   the opposite side almost every time.
+
+================================================================
+PART 3: Bell test (CHSH) on the entangled pair
+================================================================
+Setting = how long each particle tunnels before its side is checked.
+Best settings: A waits 1.6 or 39.1, B waits 54.8 or 17.2 (time units)
+CHSH value S = |E(a,b) - E(a,b') + E(a',b) + E(a',b')| = 2.807
+Any 'decided in advance' (hidden-answer) model gives S <= 2.
+Quantum limit 2*sqrt(2) = 2.828
+-> The pair beats 2. The sides were not fixed before measuring.
+
+================================================================
+PART 4: Let the particles push on each other (coupling J)
+================================================================
+J = 0.00 x dE   entropy S = 0.000 bits   P(opposite sides) = 0.500
+J = 0.25 x dE   entropy S = 0.081 bits   P(opposite sides) = 0.599
+J = 0.50 x dE   entropy S = 0.228 bits   P(opposite sides) = 0.687
+J = 1.00 x dE   entropy S = 0.507 bits   P(opposite sides) = 0.813
+J = 2.00 x dE   entropy S = 0.793 bits   P(opposite sides) = 0.923
+J = 5.00 x dE   entropy S = 0.960 bits   P(opposite sides) = 0.983
+-> No push: the lowest state factors (S = 0). A push about the size of
+   dE is enough to lock the pair into 'opposite sides' and S nears 1 bit.
+
+================================================================
+PART 5: Start A left, B right (factors), coupling J = 2 x dE
+================================================================
+S at t = 0 = 0.000 bits,  largest S = 0.977 bits at t = 118.2  (P(A right) = 0.41 there)
+P(A right) at t = 300: 0.89;  P(opposite sides) never drops below 0.86
+-> The pair starts separate. Pushing apart keeps them on opposite
+   sides, so they can only tunnel together: LR slowly turns into RL.
+   Halfway through the swap the pair is close to (LR + RL)/sqrt2,
+   fully entangled, and it untangles again as the swap completes.
+
+================================================================
+PART 6: Nudge particle A only (coupling J = 2 x dE)
+================================================================
+(positive nudge lowers A's LEFT well, as in Stage 1)
+nudge on A =  0.0 x dE   P(A right) = 0.500   P(B right) = 0.500   S = 0.793 bits
+nudge on A =  0.1 x dE   P(A right) = 0.171   P(B right) = 0.824   S = 0.479 bits
+nudge on A =  0.5 x dE   P(A right) = 0.022   P(B right) = 0.966   S = 0.045 bits
+nudge on A =  1.0 x dE   P(A right) = 0.010   P(B right) = 0.974   S = 0.009 bits
+nudge on A =  3.0 x dE   P(A right) = 0.003   P(B right) = 0.976   S = 0.000 bits
+-> Nudging A alone decides B too: A goes left, B goes right.
+   Once both are decided the pair no longer needs to be entangled,
+   so S falls back towards 0.
+
+Saved: fig5_joint_density.png, fig6_measurements.png, fig7_coupling.png,
+       fig8_growth.png, fig9_one_sided_nudge.png
