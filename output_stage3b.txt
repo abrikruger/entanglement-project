@@ -1,0 +1,47 @@
+======================================================================
+PART A: the glass. Start 'could be either' (phi_0), end 'grabbed right' (R)
+======================================================================
+dE = 0.041821,  tunnelling period = 2*pi/dE = 150.2,  end time T = period/2 = 75.1
+Chance it was on the right if checked at time t:
+       t   t / T   forward only   ABL (start+end)   weak value
+     0.0    0.00          0.500             0.000        0.002
+    18.8    0.25          0.500             0.146        0.148
+    37.6    0.50          0.500             0.500        0.500
+    56.3    0.75          0.500             0.854        0.852
+    75.1    1.00          0.500             1.000        0.998
+Forward only stays at 0.5. Knowing the end changes what you can say about
+the middle: right at the end, left half a tunnelling period before.
+
+======================================================================
+PART B: the gentle peek. Weak value of 'on the right'
+======================================================================
+start  psi_i = cos(50 deg) L + sin(50 deg) R = 0.643 L + 0.766 R
+end    psi_f = -0.6 L + 0.8 R
+<f|P_R|i> = +0.611   <f|P_L|i> = -0.384   <f|i> = +0.227
+weak value on the right (P_R)_w = +0.611 / +0.227 = +2.690
+weak value on the left  (P_L)_w = -0.384 / +0.227 = -1.690
+they still add to 1: +1.000
+strong check (ABL) for the same start and end: P(right) = 0.717
+
+Simulated needle (g = 1 means 'on the right'), kept runs only:
+  needle width sigma   average reading   strength
+                0.10             0.717   strong
+                0.30             0.780   strong
+                0.50             0.978   in between
+                0.75             1.279   in between
+                1.00             1.559   in between
+                1.50             1.968   in between
+                2.00             2.211   in between
+                3.00             2.446   gentle
+                5.00             2.595   gentle
+                8.00             2.651   gentle
+               12.00             2.672   gentle
+Gentle peek, sigma = 5, 100,000 kept runs:
+  single readings spread from -6.7 to +12.1 (middle 95%)
+  average reading = +2.587 +- 0.015  (weak value +2.690)
+
+Reading it:
+ - A strong check in the middle gives an ordinary chance between 0 and 1.
+ - A gentle peek, averaged over the kept runs, reads ~2.7: '270% on the right'
+   and -170% on the left. No single reading says that; the average does.
+ - The odd value comes from the forward and backward states together.

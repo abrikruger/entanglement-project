@@ -141,7 +141,7 @@ for ax, C, title in [(axes[0], both_undecided, "Both undecided (factors)"),
     ax.set_xlabel("position of A"); ax.set_ylabel("position of B"); ax.set_title(title)
 fig.suptitle("Where the pair can be found: |Ψ(x_A, x_B)|²")
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig5_joint_density.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig5_joint_density.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # ---------------------------------------------------------------
@@ -190,7 +190,7 @@ ax.set_xticks(xs, labels); ax.set_ylabel(f"count out of {SHOTS:,}")
 ax.set_title("Measure A, then check B")
 ax.legend()
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig6_measurements.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig6_measurements.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # ---------------------------------------------------------------
@@ -271,7 +271,7 @@ ax.set_xlabel("coupling  J / dE"); ax.set_ylim(0, 1.05)
 ax.set_title("The pair's lowest state: coupling creates entanglement")
 ax.legend(loc="lower right")
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig7_coupling.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig7_coupling.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # ---------------------------------------------------------------
@@ -310,7 +310,7 @@ ax.set_xlabel("time"); ax.set_ylim(0, 1.05)
 ax.set_title("Coupled pair swaps sides together; entanglement peaks mid-swap")
 ax.legend(loc="lower left", fontsize=9)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig8_growth.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig8_growth.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # ---------------------------------------------------------------
@@ -345,7 +345,7 @@ ax.set_ylim(0, 1.05)
 ax.set_title("Nudge one particle, and both pick a side")
 ax.legend(loc="center right", fontsize=9)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig9_one_sided_nudge.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig9_one_sided_nudge.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 print("\nSaved: fig5_joint_density.png, fig6_measurements.png, fig7_coupling.png,")

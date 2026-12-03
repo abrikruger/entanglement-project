@@ -1,0 +1,28 @@
+==================================================================
+'Could be in either' (mixture) vs 'is in both at once' (superposition)
+==================================================================
+Well: V(x) = (x^2 - 1.5^2)^2, no nudge.  E0 = 1.970508,  E1 = 2.012329,  dE = 0.041821
+
+                              IS (superposition)   COULD (mixture)
+1. P(right)                                0.500             0.500
+   position shapes differ by              0.0311        (out of 2)
+2. chance of E0                            1.000             0.500
+   chance of E1                            0.000             0.500
+   average energy                       1.970508          1.991419
+   above E0, in units of dE               -0.000             0.500
+3. momentum fringes (dips)                     4                 0
+4. purity Tr(rho^2)                        1.000             0.500
+   coherence <L|rho|R>                     0.500             0.000
+
+5. Measure the side of the IS state, without reading the answer
+   P(right) after:        0.500
+   coherence after:       +0.002   (was +0.500)
+   purity after:          0.500
+   chance of E0 / E1:     0.500 / 0.496
+   average energy above E0: 1.285  (= 31 x dE; the sharp cut at x = 0 costs extra)
+
+Reading it:
+ - Position alone can't tell them apart: both are 50/50.
+ - Energy and momentum can. Only the superposition has the L-R coherence,
+   and that coherence is what makes the fringes and the single sharp energy.
+ - Measuring the side destroys the coherence. Before: IS. After: COULD.

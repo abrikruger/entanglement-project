@@ -62,7 +62,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offs
 .res b{font:400 18px/1.2 var(--display);color:var(--violet);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
 .res span{font-size:14px;color:var(--soft);line-height:1.5}
 
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .box{border:1px solid var(--line);border-radius:14px;padding:22px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
 .box .tag{font:400 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .box .tag::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--soft)}
@@ -120,6 +120,8 @@ pre{overflow:auto;background:var(--panel);border:1px solid var(--line);border-ra
     <ul><li>Grid turned into the matrix H; its eigenvectors are the blobs</li><li>Tunnelling over time, the nudge sweep, nudged tunnelling</li></ul></div>
   <div class="box done"><div class="tag">Stage 2</div><h3>Two entangled particles</h3>
     <ul><li>Tensor product of two wells (LL, LR, RL, RR); entangled state that won't factor</li><li>Measure A, check B; Bell test beats the classical limit</li><li>Coupling makes entanglement; nudging A alone decides B</li></ul></div>
+  <div class="box done"><div class="tag">Stage 3</div><h3>"Could be" vs "is", backwards probability, and how often you look</h3>
+    <ul><li>Density matrices: "already on one side, unknown" vs "not on a side until measured"</li><li>Same 50/50, but only the superposition has sharp energy and momentum fringes</li><li>Start + end together (two-state vector): knowing the end changes what you can say about the middle; a gentle peek reads 269% on the right</li><li>Surroundings that keep checking: undecided turns definite, and constant checking freezes tunnelling (Zeno)</li><li>One "undecided" state (A, B, C) vs quantum: undecided has to carry a phase</li></ul></div>
   <div class="box next"><div class="tag">Follow-up</div><h3>Neural network as the wavefunction</h3>
     <ul><li>Network learns ψ(x) by lowering E[ψ]; matches E₀ = 1.9705 to 8 × 10⁻⁶</li><li>Before-and-after patching: 2 to 5 of 16 neurons carry the nudge, over 10 training runs</li><li><a href="https://abrikruger.github.io/neural-wavefunction/">Open the Neural Wavefunction page</a></li></ul></div>
 </div>
@@ -139,7 +141,16 @@ Factors when:            C = u ⊗ v   ⇔   rank C = 1   ⇔   C_LL·C_RR − C
 Entanglement (bits):     S = − Σₖ sₖ² · log₂ sₖ²,    sₖ = singular values of C
 Pair with a push:        H = H_A ⊗ I  +  I ⊗ H_B  +  g · x_A ⊗ x_B,    J = g·b²
 Bell test (CHSH):        S_CHSH = | E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′) |  ≤ 2 if decided in advance
-Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψᵢ² · dx )</div>
+Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψᵢ² · dx )
+Valley states:           L = (φ₀ − φ₁)/√2,    R = (φ₀ + φ₁)/√2
+"Is" (superposition):    ρ_is = |φ₀⟩⟨φ₀| = ½ ( |L⟩⟨L| + |R⟩⟨R| + |L⟩⟨R| + |R⟩⟨L| )
+"Could" (mixture):       ρ_could = ½ |L⟩⟨L| + ½ |R⟩⟨R|                 (no |L⟩⟨R| link)
+Purity:                  Tr(ρ²) = 1 for one definite state,  ½ for a 50/50 mixture
+Measuring the side:      ρ → P_L ρ P_L + P_R ρ P_R,    P_L, P_R = "is it left / right?"
+Start + end (ABL rule):  P(R at t) = |⟨ψ_f| U(T−t) P_R U(t) |ψ_i⟩|² / ( |⟨ψ_f| U(T−t) P_R U(t) |ψ_i⟩|² + |⟨ψ_f| U(T−t) P_L U(t) |ψ_i⟩|² )
+Gentle peek (weak value):(P_R)_w = ⟨ψ_f| P_R |ψ_i⟩ / ⟨ψ_f | ψ_i⟩,    U(t) = e^(−i·H·t/ħ)
+Looking (Lindblad):      dρ/dt = −i [H, ρ] + γ ( σ_z ρ σ_z − ρ ),    H = −(ΔE/2) σ_x,   σ_z = +1 left, −1 right
+Zeno (γ ≫ ΔE):           dz/dt = −( ΔE² / 2γ ) · z,    z = P(left) − P(right),   time to P(right) = ¼:  t = 2γ ln 2 / ΔE²</div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -181,10 +192,99 @@ Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψ�
 <hr class="rule">
 
 <section class="band"><div class="wrap">
+<h2>Stage 3: "could be" vs "is"</h2>
+<p class="lede" style="margin-bottom:28px">Back to one particle with no nudge. "50/50 between the valleys" can mean two things. Either it is <em>already on one side</em> and we just don't know which, or it <em>isn't on a side until it's measured</em>. The second is what the ground state φ₀ says, and it has the same maths as "in both at once". A density matrix can hold either one, so the question is which measurements tell them apart.</p>
+<div class="hero">
+  <figure><div class="pic"><img src="figures/fig10_could_vs_is.png" alt="Three panels: position densities nearly identical; momentum with interference fringes for the superposition and a smooth bump for the mixture; energy bars at E0 only for the superposition and split between E0 and E1 for the mixture"></div><figcaption>Left: where it's found looks the same. Middle: only the superposition shows interference fringes in momentum. Right: only the superposition has one sharp energy.</figcaption></figure>
+  <div class="results">
+    <h3 class="cap">Stage 3a results</h3>
+    <div class="res"><b>0.500</b><span>P(right) for both. Checking the side alone can't tell them apart</span></div>
+    <div class="res"><b>ΔE / 2</b><span>Extra energy of "already on one side". It gives E₀ or E₁ half the time each; the superposition always gives E₀. The same gap the neural network got stuck on</span></div>
+    <div class="res"><b>4 vs 0</b><span>Interference dips in momentum: the two valleys act like two slits, but only when they are linked</span></div>
+    <div class="res"><b>1 vs ½</b><span>Purity Tr(ρ²). The link ⟨L|ρ|R⟩ is 0.5 for the superposition and 0 for the mixture</span></div>
+    <div class="res"><b>0.5 → 0</b><span>The link after measuring which side, without reading the answer. Before: "is". After: "already on one side"</span></div>
+  </div>
+</div>
+<div class="figs" style="margin-top:28px">
+  <figure><div class="pic"><img src="figures/fig11_density_matrices.png" alt="Three density-matrix heat maps; the superposition has off-diagonal blocks linking the two valleys, the mixture and the measured state do not"></div><figcaption>The density matrices as pictures. The corner blocks are the link between the valleys. Only the superposition has them, and measuring the side wipes them out.</figcaption></figure>
+  <div class="prose" style="color:var(--soft)">
+    <p><strong style="color:var(--ink);font-weight:500">What it means.</strong> "Already decided, we just don't know" can be tested, and it fails here: no fringes and a spread of energies. Stage 2's Bell score of 2.81 rules it out for the pair too. "Not on a side until measured" and "in both at once" can't be told apart by any measurement. They are two readings of the same wavefunction, so the "could be" wording at the top of this page holds up.</p>
+    <p><strong style="color:var(--ink);font-weight:500">One caveat.</strong> The measurement is modelled as a perfectly sharp cut at x = 0, which adds a lot of energy (about 31 ΔE). A gentler measurement would add less. The lost link is the result; the size of the energy jump depends on the model.</p>
+  </div>
+</div>
+
+<h2 style="margin-top:56px">Stage 3b: backwards probability</h2>
+<p class="lede" style="margin-bottom:28px">Like closing your eyes in front of a glass: it could be on your left or your right, and when you grab right, it's there. The usual maths only runs forward from the start. The two-state vector formalism also uses the end. Between them the particle is described by a state coming forward from the start and one coming backward from the result.</p>
+<div class="hero">
+  <figure><div class="pic"><img src="figures/fig12_backwards.png" alt="Left: chance it was on the right during the run, flat at 0.5 using only the start, rising from 0 to 1 using start and end. Right: average needle reading climbing from 0.72 to 2.69 as the measurement gets gentler"></div><figcaption>Left: start φ₀, found on the right half a tunnelling period later. Right: start and end nearly opposite. A gentle peek, averaged over the kept runs, reads above 100%.</figcaption></figure>
+  <div class="results">
+    <h3 class="cap">Stage 3b results</h3>
+    <div class="res"><b>0.5 → 0</b><span>Chance it was on the right at the start: 0.5 from the start alone, 0.000 once you know it ended on the right half a period later (ABL rule)</span></div>
+    <div class="res"><b>0.717</b><span>A firm check in the middle, for a start leaning right and an end leaning left: an ordinary chance</span></div>
+    <div class="res"><b>2.690</b><span>The weak value for the same start and end. A gentle peek reads "269% on the right" and −169% on the left; they still add to 1</span></div>
+    <div class="res"><b>2.59 ± 0.02</b><span>Average of 100,000 simulated gentle readings. Single readings spread from −6.7 to +12.1</span></div>
+    <div class="res"><b>1 in 19</b><span>Runs that reach the chosen end. The odd value lives only in that selected group</span></div>
+  </div>
+</div>
+<p style="color:var(--soft);max-width:70ch;margin-top:22px">This doesn't show the grab reaching back in time. Whether the backward state is real, or a way of using what you learned at the end, is still argued about. What it shows is that the start and end together say more about the middle than the start alone.</p>
+
+<h2 style="margin-top:56px">Stage 3c: how often you look</h2>
+<p class="lede" style="margin-bottom:28px">If the natural state is undecided, being on one side should be something the surroundings produce by checking. Here they check "left or right?" at a rate γ, using the Lindblad equation. Below the hill only the two lowest states matter (the next is 69 × ΔE higher), so the well becomes a two-state system of L and R.</p>
+<div class="hero">
+  <figure><div class="pic"><img src="figures/fig13_decoherence_zeno.png" alt="Three panels: the link between valleys fading faster with more looking; P(right) for a particle started on the left, oscillating with no looking and frozen near zero with heavy looking; time to cross growing in a straight line with looking rate on log axes, matching the Zeno formula"></div><figcaption>Left: started undecided, the link between the valleys fades once anything looks. Middle: started on the left, more looking slows the crossing. Right: the crossing time grows with the looking rate, on the Zeno formula.</figcaption></figure>
+  <div class="results">
+    <h3 class="cap">Stage 3c results</h3>
+    <div class="res"><b>0.500</b><span>The link with no looking, forever. Undecided stays undecided</span></div>
+    <div class="res"><b>0.5 → 0</b><span>The link once anything looks (0.012 after 3 periods at γ = 0.1 ΔE). Purity drops to ½ and energy rises by ΔE / 2, while P(right) stays 0.5 throughout</span></div>
+    <div class="res"><b>3,316</b><span>Time for a particle started on the left to reach P(right) = 0.25 at γ = 100 ΔE. With no looking it takes 25</span></div>
+    <div class="res"><b>221</b><span>Tunnelling periods to get a quarter of the way across at γ = 1,000 ΔE: watched constantly, it barely crosses</span></div>
+    <div class="res"><b>3,315</b><span>The Zeno formula's time at γ = 100 ΔE, against 3,316 simulated</span></div>
+  </div>
+</div>
+<p style="color:var(--soft);max-width:70ch;margin-top:22px">In this picture the side isn't there to begin with. It comes from contact: each check fades the link a little, and constant checking holds the particle where it was last found. One limit: every check here only asks "left or right?", so the energy cost of a sharp cut seen in Stage 3a doesn't appear.</p>
+
+<h2 style="margin-top:56px">Stage 3d: one "undecided" state, or a circle of them?</h2>
+<p class="lede" style="margin-bottom:28px">A simpler picture: three states, A = left, B = right, C = undecided. Undecided is the natural state, and looking turns it into left or right. Here that is a rate model where each step is an ordinary chance, run side by side with the quantum model from Stage 3c, where every undecided state (L + e<sup>iθ</sup> R)/√2 also carries a phase θ.</p>
+<div class="hero">
+  <figure><div class="pic"><img src="figures/fig14_three_state.png" alt="Three panels: quantum P(right) swinging from 0 to 1 while the A, B, C model drifts to 0.5; quantum crossing time rising with looking rate while the A, B, C model stays flat; three different momentum patterns for three undecided states with phases 0, pi/2 and pi"></div><figcaption>Left: nobody looking, only quantum swings all the way across. Middle: only quantum slows down when watched. Right: three undecided states, all 50/50, with three different patterns.</figcaption></figure>
+  <div class="results">
+    <h3 class="cap">Stage 3d results</h3>
+    <div class="res"><b>1.0 vs 0.5</b><span>Most P(right) reached with nobody looking, started on the left. A chain of ordinary chances can only drift to 50/50; it can't overshoot and come back</span></div>
+    <div class="res"><b>17</b><span>A, B, C time to reach P(right) = 0.25 at every looking rate. Looking only acts on "undecided", so it can't stop left → undecided. Quantum goes 25 → 33,150</span></div>
+    <div class="res"><b>0, ½, 1 ΔE</b><span>Energy above E₀ for undecided states with θ = 0, π/2, π. All are 50/50, but they differ in energy and in where the momentum fringes sit</span></div>
+    <div class="res"><b>Agree</b><span>Both give 50/50 when an undecided one is looked at, and both turn undecided into decided under constant looking</span></div>
+  </div>
+</div>
+<p style="color:var(--soft);max-width:70ch;margin-top:22px">The idea survives with one change. "Undecided" isn't a single third state but a whole family of them, labelled by how the two sides line up. That family is the equator of the Bloch sphere, and the phase is what lets the two sides add up or cancel.</p>
+</div></section>
+
+<hr class="rule">
+
+<section class="band"><div class="wrap">
 <h2>Code and output</h2>
-<p style="color:var(--soft);max-width:70ch">Open any file to view it. To run the code on your computer, copy a script and run it with <code>python double_well.py</code> or <code>python entangled.py</code>. Both need NumPy and Matplotlib, and each runs on its own.</p>
+<p style="color:var(--soft);max-width:70ch">Open any file to view it. To run the code on your computer, copy a script and run it with <code>python double_well.py</code>, <code>python entangled.py</code>, <code>python could_vs_is.py</code>, <code>python backwards_probability.py</code>, <code>python decoherence_zeno.py</code> or <code>python three_state.py</code>. Each needs only NumPy and Matplotlib and runs on its own.</p>
 <div class="files">
-  <a href="double_well.py">double_well.py</a><a href="output_stage1.txt">output_stage1.txt</a><a href="entangled.py">entangled.py</a><a href="output_stage2.txt">output_stage2.txt</a><a href="PROJECT_PLAN.md">PROJECT_PLAN.md</a><a href="figures/tunnelling.gif">tunnelling.gif</a>
+  <a href="double_well.py">double_well.py</a><a href="output_stage1.txt">output_stage1.txt</a><a href="entangled.py">entangled.py</a><a href="output_stage2.txt">output_stage2.txt</a><a href="could_vs_is.py">could_vs_is.py</a><a href="output_stage3a.txt">output_stage3a.txt</a><a href="backwards_probability.py">backwards_probability.py</a><a href="output_stage3b.txt">output_stage3b.txt</a><a href="decoherence_zeno.py">decoherence_zeno.py</a><a href="output_stage3c.txt">output_stage3c.txt</a><a href="three_state.py">three_state.py</a><a href="output_stage3d.txt">output_stage3d.txt</a><a href="PROJECT_PLAN.md">PROJECT_PLAN.md</a><a href="figures/tunnelling.gif">tunnelling.gif</a>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 3d</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out3d">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">three_state.py</h3><pre id="code3d">Loading…</pre></div>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 3c</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out3c">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">decoherence_zeno.py</h3><pre id="code3c">Loading…</pre></div>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 3b</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out3b">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">backwards_probability.py</h3><pre id="code3b">Loading…</pre></div>
+</div>
+<h3 class="cap" style="margin-top:30px">Stage 3a</h3>
+<div class="cols">
+  <div><h3 class="cap" style="color:var(--soft)">Printed output</h3><pre id="out3a">Loading…</pre></div>
+  <div><h3 class="cap" style="color:var(--soft)">could_vs_is.py</h3><pre id="code3a">Loading…</pre></div>
 </div>
 <h3 class="cap" style="margin-top:30px">Stage 2</h3>
 <div class="cols">
@@ -205,10 +305,10 @@ Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψ�
 <p style="color:var(--soft);margin-bottom:24px">Read the ones marked <span class="star">★</span> first. Each arXiv link goes to the free full text.</p>
 <div class="cols">
 <div>
-<h3 class="cap">Stage 3: neural networks as wavefunctions</h3><ul>
+<h3 class="cap">Follow-up: neural networks as wavefunctions</h3><ul>
 <li><span class="star">★</span> Carleo &amp; Troyer (2017), <em>Solving the quantum many-body problem with artificial neural networks</em>, Science. <a href="https://arxiv.org/abs/1606.02318">arXiv:1606.02318</a></li>
 <li><span class="star">★</span> Torlai et al. (2018), <em>Neural-network quantum state tomography</em>, Nature Physics. <a href="https://arxiv.org/abs/1703.05334">arXiv:1703.05334</a></li></ul>
-<h3 class="cap">Stage 3: interpretability</h3><ul>
+<h3 class="cap">Follow-up: interpretability</h3><ul>
 <li><span class="star">★</span> Elhage et al. (2022), <em>Toy Models of Superposition</em>. <a href="https://arxiv.org/abs/2209.10652">arXiv:2209.10652</a></li>
 <li>Bricken et al. (2023), <em>Towards Monosemanticity</em>. <a href="https://transformer-circuits.pub/2023/monosemantic-features">transformer-circuits.pub</a></li>
 <li>Meng et al. (2022), <em>Locating and Editing Factual Associations in GPT</em>. <a href="https://arxiv.org/abs/2202.05262">arXiv:2202.05262</a></li></ul>
@@ -226,6 +326,15 @@ Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψ�
 <li>Aspect, Dalibard &amp; Roger (1982), Physical Review Letters 49, 1804. <a href="https://doi.org/10.1103/PhysRevLett.49.1804">DOI</a></li>
 <li>Hensen et al. (2015), <em>Loophole-free Bell inequality violation</em>. <a href="https://arxiv.org/abs/1508.05949">arXiv:1508.05949</a></li>
 <li>Yin et al. (2017), Micius satellite entanglement over 1,200 km. <a href="https://arxiv.org/abs/1707.01339">arXiv:1707.01339</a></li></ul>
+<h3 class="cap">Stage 3: mixtures, measurement, backwards probability and Zeno</h3><ul>
+<li><span class="star">★</span> Aharonov, Bergmann &amp; Lebowitz (1964), <em>Time symmetry in the quantum process of measurement</em> (the ABL rule). <a href="https://doi.org/10.1103/PhysRev.134.B1410">DOI</a></li>
+<li><span class="star">★</span> Aharonov, Albert &amp; Vaidman (1988), <em>How the result of a measurement of a component of the spin of a spin-½ particle can turn out to be 100</em> (weak values). <a href="https://doi.org/10.1103/PhysRevLett.60.1351">DOI</a></li>
+<li>Zurek (2003), <em>Decoherence, einselection, and the quantum origins of the classical</em>. <a href="https://arxiv.org/abs/quant-ph/0105127">arXiv:quant-ph/0105127</a></li>
+<li>von Neumann (1932), <em>Mathematical Foundations of Quantum Mechanics</em> (density matrices, chapter 4).</li>
+<li><span class="star">★</span> Lindblad (1976), <em>On the generators of quantum dynamical semigroups</em>. <a href="https://doi.org/10.1007/BF01608499">DOI</a></li>
+<li>Misra &amp; Sudarshan (1977), <em>The Zeno's paradox in quantum theory</em>. <a href="https://doi.org/10.1063/1.523304">DOI</a></li>
+<li>Itano, Heinzen, Bollinger &amp; Wineland (1990), <em>Quantum Zeno effect</em> (first experiment). <a href="https://doi.org/10.1103/PhysRevA.41.2295">DOI</a></li>
+<li>Bloch (1946), <em>Nuclear induction</em> (the Bloch sphere picture). <a href="https://doi.org/10.1103/PhysRev.70.460">DOI</a></li></ul>
 <h3 class="cap">Time, and crossing without crossing</h3><ul>
 <li><span class="star">★</span> Page &amp; Wootters (1983), <em>Evolution without evolution</em>. <a href="https://doi.org/10.1103/PhysRevD.27.2885">DOI</a></li>
 <li>Aharonov &amp; Vaidman (2001), <em>The two-state vector formalism: an updated review</em>. <a href="https://arxiv.org/abs/quant-ph/0105101">arXiv:quant-ph/0105101</a></li>
@@ -250,6 +359,14 @@ Next project energy:     E[ψ] = ( Σᵢ ψᵢ · (Hψ)ᵢ · dx ) / ( Σᵢ ψ�
   load('double_well.py', 'code');
   load('output_stage2.txt', 'out2');
   load('entangled.py', 'code2');
+  load('output_stage3a.txt', 'out3a');
+  load('could_vs_is.py', 'code3a');
+  load('output_stage3b.txt', 'out3b');
+  load('backwards_probability.py', 'code3b');
+  load('output_stage3c.txt', 'out3c');
+  load('decoherence_zeno.py', 'code3c');
+  load('output_stage3d.txt', 'out3d');
+  load('three_state.py', 'code3d');
 }
 </script>
 

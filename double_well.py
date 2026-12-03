@@ -116,7 +116,7 @@ ax.set_ylabel("energy  /  wavefunction (shifted)")
 ax.set_title("Double well: allowed states ('steps') and their shapes ('blobs')")
 ax.legend(loc="upper center", fontsize=8)
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig1_states.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig1_states.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # ---------------------------------------------------------------
@@ -152,7 +152,7 @@ ax.set_ylabel("probability")
 ax.set_title("Tunnelling: the odds slosh between the two wells")
 ax.legend()
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig2_tunnelling.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig2_tunnelling.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # Animation of |psi|^2 over one full period
@@ -206,7 +206,7 @@ ax.set_xlabel("nudge  epsilon / dE   (negative = right well deeper)")
 ax.set_ylabel("P(right) in lowest state")
 ax.set_title("How big a nudge does it take to 'decide' a side?")
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig3_nudge.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig3_nudge.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 # Nudged tunnelling: start on the left with a small tilt
@@ -226,7 +226,7 @@ ax.set_xlabel("time"); ax.set_ylabel("P(right)")
 ax.set_title("Tunnelling with a nudge: tilting the wells blocks the crossing")
 ax.legend()
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig4_nudged_tunnelling.png"), dpi=150)
+fig.savefig(os.path.join(OUT, "fig4_nudged_tunnelling.png"), dpi=150, metadata={"Software": None})
 plt.close(fig)
 
 print("\nSaved: fig1_states.png, fig2_tunnelling.png, tunnelling.gif,")

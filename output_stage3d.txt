@@ -1,0 +1,48 @@
+========================================================================
+One 'undecided' state (A, B, C model) vs quantum (a circle of them)
+========================================================================
+dE = 0.041821,  tunnelling period = 150.2,  A,B,C un-deciding rate kappa = dE
+
+A. Start on the left, nobody looking. Chance it is seen on the right:
+  time (periods)   quantum   A, B, C
+            0.00     0.000     0.000
+            0.25     0.500     0.396
+            0.50     1.000     0.478
+            1.00     0.000     0.499
+            1.50     1.000     0.500
+            3.00     0.000     0.500
+most reached:   quantum 1.000,  A, B, C 0.500
+Quantum swings all the way across and back. A, B, C can only drift to 0.5:
+a chain of ordinary chances can't overshoot and come back.
+
+B. Look more often. Time for a particle started on the left to reach P(right) = 0.25:
+  looking rate     quantum     A, B, C
+       0.01 dE          25          17
+       0.10 dE          26          17
+       1.00 dE          40          17
+      10.00 dE         332          17
+     100.00 dE        3315          17
+    1000.00 dE       33150          17
+Quantum: the more you look, the slower it crosses (Zeno).
+A, B, C: looking only acts on 'undecided', so it can never stop
+left -> undecided. Crossing never slows, whatever kappa is:
+   kappa =  0.1 dE:  time at 0.01 dE looking =     166,  at 1000 dE =     166
+   kappa =    1 dE:  time at 0.01 dE looking =      17,  at 1000 dE =      17
+   kappa =   10 dE:  time at 0.01 dE looking =       2,  at 1000 dE =       2
+
+C. Three undecided states, all 50/50: (L + e^{i theta} R) / sqrt(2)
+     theta  P(right)   energy above E0  momentum peak at k  P(k = 0)
+         0     0.500         0.000 dE              0.00       0.605
+      pi/2     0.500         0.500 dE              0.52       0.303
+        pi     0.500         1.000 dE              1.03       0.000
+Same 50/50 every time, but different fringes and different energy.
+One 'undecided' state C can only give one pattern. To match, C needs a
+phase: a whole circle of undecided states (the equator of the Bloch sphere).
+
+Reading it:
+ - Where they agree: both say 50/50 when you look at an undecided one,
+   and both turn undecided into decided when something keeps looking.
+ - Where they split: swinging across (A), Zeno freezing (B) and fringes (C).
+   All three need the undecided state to carry a phase.
+ - So the idea survives with one change: 'undecided' is not one state
+   but a family, labelled by how the two sides line up.
